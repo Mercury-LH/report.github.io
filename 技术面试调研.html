@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>北美AI企业技术面与职场生态调研</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --link-color: #3b82f6;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        .header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+        }
+        .tabs {
+            display: flex;
+            background-color: #f1f5f9;
+            border-bottom: 1px solid var(--border-color);
+            overflow-x: auto;
+        }
+        .tab-button {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            background: none;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        .tab-button:hover {
+            background-color: #e2e8f0;
+            color: var(--primary-color);
+        }
+        .tab-button.active {
+            background-color: var(--card-bg);
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+        }
+        .tab-content {
+            display: none;
+            padding: 2rem;
+            animation: fadeIn 0.4s ease;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+        }
+        ul {
+            padding-left: 1.5rem;
+        }
+        li {
+            margin-bottom: 1rem;
+        }
+        a.source-link {
+            display: inline-block;
+            margin-left: 8px;
+            font-size: 0.85em;
+            color: var(--link-color);
+            text-decoration: none;
+            background-color: #eff6ff;
+            padding: 2px 8px;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+        a.source-link:hover {
+            background-color: #dbeafe;
+            text-decoration: underline;
+        }
+        .highlight {
+            font-weight: 600;
+            color: #0f172a;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>行业前沿技术面与职场生态参考</h1>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-button active" onclick="openTab(event, 'forums')">职场与开发者生态</button>
+        <button class="tab-button" onclick="openTab(event, 'anthropic')">Anthropic 考察体系</button>
+        <button class="tab-button" onclick="openTab(event, 'openai')">OpenAI 考察体系</button>
+        <button class="tab-button" onclick="openTab(event, 'google')">Google 考察体系</button>
+        <button class="tab-button" onclick="openTab(event, 'screening')">简历筛选评估维度</button>
+    </div>
+
+    <!-- 职场社区内容 -->
+    <div id="forums" class="tab-content active">
+        <h2>主流技术论坛信息导向</h2>
+        <ul>
+            <li><span class="highlight">Blind (薪酬与面经核心库)：</span> 用户多为一线大厂及头部 AI 企业员工。常用于获取真实的薪资包拆解、团队实际工作氛围以及最新的实战面试题目。 
+                <a href="https://www.reddit.com/r/cscareerquestions/comments/1lekpvw/is_blind_a_reliable_source_of_info/" target="_blank" class="source-link">🔗 来源</a></li>
+            <li><span class="highlight">Glassdoor (参考权重降低)：</span> 资深技术人员对其评分客观性存疑，现阶段更多将其作为基础岗位的参考基线，背调更倾向于通过 LinkedIn 寻找前员工。 
+                <a href="https://www.reddit.com/r/cscareerquestions/comments/jcy5d6/what_are_some_alternatives_to_glassdoor_for/" target="_blank" class="source-link">🔗 来源</a></li>
+            <li><span class="highlight">Reddit (信息质量分化)：</span> 初级版块主要集中于常规求职规划；而资深版块 (r/ExperiencedDevs) 则汇聚了高质量的工程经验探讨，包括 AI 辅助编程落地的实际痛点。 
+                <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1qqy2ro/anthropic_ai_assisted_coding_doesnt_show/" target="_blank" class="source-link">🔗 来源</a></li>
+            <li><span class="highlight">Hacker News (行业宏观趋势)：</span> 高质量的技术讨论区，偏向第一性原理和底层逻辑探讨，常有对面试制度变迁及大模型长期影响的深度分析。 
+                <a href="https://news.ycombinator.com/item?id=45224232" target="_blank" class="source-link">🔗 来源</a></li>
+            <li><span class="highlight">Levels.fyi (薪酬对标基准)：</span> 数据显示 AI 发展正加剧岗位薪酬分化，初级岗位需求缩减，能够处理复杂系统架构的资深工程师薪酬涨幅显著。 
+                <a href="https://www.reddit.com/r/cscareerquestions/comments/1pq2cb6/levels_fyi_2025_report_is_out/" target="_blank" class="source-link">🔗 来源</a></li>
+        </ul>
+    </div>
+
+    <!-- Anthropic内容 -->
+    <div id="anthropic" class="tab-content">
+        <h2>Anthropic 技术面特点</h2>
+        <ul>
+            <li><span class="highlight">侧重渐进式开发：</span> 放弃传统算法刷题模式，要求在规定时间内实现基础功能（如内存数据库），并逐步增加需求（如过期机制、压缩），以此考察代码扩展性。 
+                <a href="https://www.reddit.com/r/Anthropic/comments/1r6i1ho/anthropic_interview_for_swe/" target="_blank" class="source-link">🔗 来源</a></li>
+            <li><span class="highlight">面向 LLM 的系统设计：</span> 系统设计题目常与实际业务挂钩，例如设计大模型分布式推理 API，考察候选人对 GPU 显存管理及并发调度的理解。 
+                <a href="https://www.reddit.com/r/theprimeagen/comments/1rfyw7i/anthropic_swe_interview_loop_full_breakdown_of/" target="_blank" class="source-link">🔗 来源</a></li>
+            <li><span class="highlight">务实的 AI 工具政策：</span> 鼓励候选人在面试准备期使用 AI 工具，但在正式编写代码和系统评估环节需独立完成，以评估基础的工程思维链路。 
+                <a href="https://www.anthropic.com/candidate-ai-guidance" target="_blank" class="source-link">🔗 来源</a></li>
+            <li><span class="highlight">安全与价值观考察：</span> 行为面试注重业务对齐，会要求候选人分享在过往项目中平衡业务进度与系统安全的实际案例。 
+                <a href="https://medium.com/@anqi.silvia/my-2025-anthropic-software-engineer-interview-experience-9fc15cd81a99" target="_blank" class="source-link">🔗 来源</a></li>
+        </ul>
+    </div>
+
+    <!-- OpenAI内容 -->
+    <div id="openai" class="tab-content">
+        <h2>OpenAI 技术面特点</h2>
+        <ul>
+            <li><span class="highlight">48 小时 Take-home 项目：</span> 倾向于通过课后实战项目（如高可用分发系统）考察候选人的工程素养，看重单元测试覆盖率、异常处理和代码规范。 
+                <a href="https://www.reddit.com/r/InterviewCoderHQ/comments/1rhfjpw/openai_swe_interview_experience_full_loop/" target="_blank" class="source-link">🔗 来源</a></li>
+            <li><span class="highlight">深度的现场 Code Review：</span> 面试官会就候选人提交的代码进行针对性提问，甚至引导排查预设的架构缺陷，考察现场 Debug 及方案优化能力。 
+                <a href="https://igotanoffer.com/en/advice/openai-software-engineer-interview" target="_blank" class="source-link">🔗 来源</a></li>
+            <li><span class="highlight">考察底层技术原理：</span> 系统设计环节偏向底层，例如可能要求推演关系型数据库的基础操作及底层逻辑，验证技术扎实度。 
+                <a href="https://www.reddit.com/r/InterviewCoderHQ/comments/1rhfjpw/openai_swe_interview_experience_full_loop/" target="_blank" class="source-link">🔗 来源</a></li>
+            <li><span class="highlight">考察需求澄清能力：</span> 在题目条件不完整时，观察候选人是否能主动沟通、明确业务边界并进行技术折中，而非盲目开始编写代码。 
+                <a href="https://igotanoffer.com/en/advice/openai-software-engineer-interview" target="_blank" class="source-link">🔗 来源</a></li>
+        </ul>
+    </div>
+
+    <!-- Google内容 -->
+    <div id="google" class="tab-content">
+        <h2>Google 技术面特点</h2>
+        <ul>
+            <li><span class="highlight">重视线下实操环节：</span> 为保证评估的公平性与独立性，已将技术岗位的核心代码面试逐步回调至线下白板或隔离环境。 
+                <a href="https://www.indiatoday.in/education-today/news/story/google-fights-ai-cheating-in-coding-interviews-with-new-hiring-process-2774155-2025-08-20" target="_blank" class="source-link">🔗 来源</a></li>
+            <li><span class="highlight">增加机考前置筛选：</span> 引入 60 分钟强制机考（GHA），对候选人的基础算法能力进行初步摸底，提升后续面试的效率。 
+                <a href="https://repovive.com/roadmaps/google-interview-prep-v2/understanding-google-interviews/the-2024-2025-changes" target="_blank" class="source-link">🔗 来源</a></li>
+            <li><span class="highlight">坚守基础算法要求：</span> 依然将数据结构与算法的熟练度作为核心考察指标之一，侧重代码执行的时空复杂度分析。 
+                <a href="https://www.youtube.com/watch?v=TPWmrkGAjm4" target="_blank" class="source-link">🔗 来源</a></li>
+        </ul>
+    </div>
+
+    <!-- 简历筛选核心五维模型 -->
+    <div id="screening" class="tab-content">
+        <h2>综合技术候选人评估维度参考</h2>
+        <ul>
+            <li><span class="highlight">1. 年龄与职级匹配 (Leveling)：</span> <br>关注真实的项目经验深度而非单一的工作年限。重点评估其在关键技术决策上的独立性，以此作为区分普通开发与高阶技术人员的重要参考。</li>
+            <li><span class="highlight">2. 发展潜力 (Growth Potential)：</span> <br>考察其在模糊业务场景下的沟通效率与执行力（即可指导性），以及对于新技术栈落地和工程化痛点的反思深度。</li>
+            <li><span class="highlight">3. 学历背景 (Education)：</span> <br>虽然优质学历依然是良好加分项，但在实际操作中，候选人深度参与的知名开源项目或高难度系统落地经验，可视作有力的背景背书。</li>
+            <li><span class="highlight">4. 项目匹配度 (Project Fit)：</span> <br>重点辨别简历中的经验含金量。确认候选人是否真正参与过底层架构优化、复杂高并发处理或模型的实际部署，筛选掉仅停留在接口调用层面的经历。</li>
+            <li><span class="highlight">5. 近年绩效与产出 (Recent Performance)：</span> <br>在初筛或电话沟通时，通过连贯提问（例如：明确个人职责 → 阐述关键难点 → 给出量化指标）来还原其实际贡献，避免团队成果与个人业绩混淆。</li>
+        </ul>
+    </div>
+
+</div>
+
+<script>
+    function openTab(evt, tabName) {
+        var tabcontent = document.getElementsByClassName("tab-content");
+        for (var i = 0; i < tabcontent.length; i++) {
+            tabcontent[i].classList.remove("active");
+        }
+        var tablinks = document.getElementsByClassName("tab-button");
+        for (var i = 0; i < tablinks.length; i++) {
+            tablinks[i].classList.remove("active");
+        }
+        document.getElementById(tabName).classList.add("active");
+        evt.currentTarget.classList.add("active");
+    }
+</script>
+
+</body>
+</html>
